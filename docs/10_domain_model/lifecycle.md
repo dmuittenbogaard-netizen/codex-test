@@ -37,3 +37,13 @@ Keuringsplan → Controle → Vrijgave of blokkade → Levering voorbereid → V
 ## Service
 
 Melding → Intake → Planning → Uitvoering → Oplossing → Analyse → Terugkoppeling → Afsluiting.
+
+## Klantstandaard
+
+Concept → Beoordeeld → Actief → Gewijzigd → Vervangen → Historisch.
+
+Nieuwe of gewijzigde Klantstandaarden gelden voor nieuwe Opdrachten of expliciet bijgewerkte lopende Opdrachten. Historische Opdrachten worden niet stilzwijgend gewijzigd.
+
+## Projecthiërarchie en Meerwerk
+
+Opdracht blijft het commerciële anker gedurende de volledige lifecycle. Projecten en Subprojecten organiseren uitvoering binnen die context. Werkorders volgen de operationele lifecycle onder Project of Subproject. Meerwerk kan tijdens beoordeling, voorbereiding, uitvoering, kwaliteit of levering ontstaan en moet vóór commerciële of operationele doorwerking herleidbaar en beslist zijn.

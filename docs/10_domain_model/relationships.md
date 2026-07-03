@@ -6,20 +6,27 @@ Dimstar ziet relaties als businessafhankelijkheden: wat moet bekend, vrijgegeven
 erDiagram
     LEAD ||--o{ AANVRAAG : ontstaat_uit
     KLANT ||--o{ CONTACTPERSOON : heeft
+    KLANT ||--o{ KLANTSTANDAARD : heeft
     KLANT ||--o{ AANVRAAG : stelt
     AANVRAAG ||--o{ OFFERTE : wordt_beantwoord_met
     OFFERTE ||--o{ OPDRACHT : wordt_geaccepteerd_als
     KLANT ||--o{ OPDRACHT : plaatst
-    OPDRACHT ||--o{ PROJECT : kan_worden_bestuurd_als
-    OPDRACHT ||--o{ WERKORDER : vraagt
+    KLANTSTANDAARD ||--o{ OPDRACHT : geldt_als_randvoorwaarde
+    OPDRACHT ||--|{ PROJECT : bevat
+    PROJECT ||--o{ PROJECT : subproject
+    PROJECT ||--o{ WERKORDER : bevat
+    OPDRACHT ||--o{ MEERWERK : registreert
+    PROJECT ||--o{ MEERWERK : veroorzaakt_of_gebruikt
+    MEERWERK }o--|| OPDRACHT : blijft_herleidbaar_naar
     OPDRACHT ||--o{ FACTUUR : wordt_gefactureerd_met
     OPDRACHT ||--o{ SERVICE : blijft_herleidbaar_voor
-    PROJECT ||--o{ WERKORDER : bundelt
     ARTIKEL ||--o{ STUKLIJST : heeft
     ARTIKEL ||--o{ ROUTING : heeft
     STUKLIJST ||--o{ INKOOPORDER : veroorzaakt_behoefte
     ROUTING ||--o{ WERKORDER : operationaliseert
+    WERKORDER ||--o{ BEWERKING : bestaat_uit
     WERKORDER ||--o{ PRODUCTIE : wordt_uitgevoerd_in
+    WERKORDER ||--o{ KWALITEITSCONTROLE : wordt_getoetst_door
     MACHINE ||--o{ PRODUCTIE : voert_uit
     RESOURCE ||--o{ PRODUCTIE : voert_uit
     PLANNING ||--o{ WERKORDER : plant
@@ -28,6 +35,9 @@ erDiagram
     LEVERANCIER ||--o{ INKOOPORDER : ontvangt
     INKOOPORDER ||--o{ VOORRAAD : vult_aan
     PRODUCTIE ||--o{ KWALITEITSCONTROLE : wordt_getoetst_door
+    KLANTSTANDAARD ||--o{ DOCUMENT : stelt_eisen_aan
+    KLANTSTANDAARD ||--o{ KWALITEITSCONTROLE : stelt_eisen_aan
+    KLANTSTANDAARD ||--o{ LEVERING : stelt_eisen_aan
     MAGAZIJN ||--o{ VOORRAAD : beheert
     MAGAZIJN ||--o{ LEVERING : geeft_uit
     KWALITEITSCONTROLE ||--o{ LEVERING : geeft_vrij_voor
@@ -41,9 +51,20 @@ erDiagram
 
 ## Kernketen
 
-Klantvraag beweegt van Lead naar Aanvraag, Offerte en Opdracht. De Opdracht ontstaat alleen na een aantoonbaar acceptatiebesluit en vormt daarna het centrale anker voor de geaccepteerde klantverplichting. De Opdracht wordt technisch en operationeel vertaald naar Project, Artikel, Stuklijst, Routing en Werkorder. Werkorders worden gepland tegen Capaciteit, Machine en Resource, gevoed door Voorraad en Inkooporder, uitgevoerd als Productie, getoetst door Kwaliteitscontrole, geleverd via Magazijn en Levering, financieel afgesloten met Factuur en verbeterd via Service.
+Klantvraag beweegt van Lead naar Aanvraag, Offerte en Opdracht. De Opdracht ontstaat alleen na een aantoonbaar acceptatiebesluit en vormt daarna het commerciële en contractuele anker voor de geaccepteerde klantverplichting. De Opdracht bevat één of meerdere Projecten die de operationele uitvoering organiseren. Projecten kunnen Subprojecten bevatten; een Subproject is domeinlogisch een Project met een bovenliggend Project.
 
+Werkorders hangen operationeel onder Project of Subproject. Zij worden gepland tegen Capaciteit, Machine en Resource, gevoed door Voorraad en Inkooporder, uitgevoerd als Productie, getoetst door Kwaliteitscontrole, geleverd via Magazijn en Levering, financieel afgesloten met Factuur en verbeterd via Service.
 
-## Verduidelijking Opdracht
+## Klantstandaarden
 
-Opdracht is het anker voor herleidbaarheid tussen commerciële baseline en operationele uitvoering, maar niet de eigenaar van alle operationele feiten. Werkorders, Planning, Inkooporders, Productie, Kwaliteitscontroles, Leveringen, Facturen en Servicecases behouden hun eigen businessbetekenis en lifecycle. Relaties met Opdracht geven context, verantwoordelijkheid en herleidbaarheid. Details zoals bewerkingen, normtijden, voorraadmutaties en certificaten lopen via de daarvoor bedoelde tussenconcepten.
+**Vastgesteld ontwerpbesluit:** Klantstandaarden zijn klantgebonden randvoorwaarden die doorwerken naar Opdracht, Project, Subproject, Werkorder, Kwaliteitscontrole, Levering en Documentatie.
+
+Afwijkingen van Klantstandaarden moeten expliciet worden vastgelegd. Nieuwe of gewijzigde Klantstandaarden wijzigen historische Opdrachten niet stilzwijgend.
+
+## Verduidelijking Opdracht en Project
+
+**Vastgesteld ontwerpbesluit:** Opdracht is het anker voor commerciële baseline en contractuele traceerbaarheid; Project is de operationele uitvoeringseenheid. Werkorders, Planning, Inkooporders, Productie, Kwaliteitscontroles, Leveringen, Facturen en Servicecases behouden hun eigen businessbetekenis en lifecycle. Relaties met Opdracht geven context, verantwoordelijkheid en herleidbaarheid. Details zoals bewerkingen, normtijden, voorraadmutaties en certificaten lopen via de daarvoor bedoelde tussenconcepten.
+
+**Voorlopige aanname:** interne Projecten zonder Opdracht zijn toegestaan wanneer zij expliciet als intern Project zijn gemarkeerd.
+
+**Open vraag:** wanneer moet een operationele opsplitsing als Subproject worden vastgelegd in plaats van als werkordergroep binnen één Project?

@@ -40,3 +40,32 @@
 - Service-informatie moet terugstromen naar Sales, Calculatie, Engineering, Werkvoorbereiding en Kwaliteit.
 - Een opdracht kan operationeel en financieel afgerond zijn terwijl service, garantie of nazorg nog actief is.
 - AI mag signaleren, samenvatten en voorstellen, maar bedrijfsregels niet stilzwijgend wijzigen.
+
+## Opdracht, Project, Subproject, Werkorder, Meerwerk en Klantstandaard
+
+- Een Opdracht hoort altijd bij precies één Klant.
+- Een Klant kan meerdere Klantstandaarden hebben.
+- Een Klantstandaard hoort altijd bij precies één Klant.
+- Een Opdracht erft standaard de actieve Klantstandaarden van de Klant.
+- Een Project erft de relevante randvoorwaarden van de Opdracht.
+- Een Werkorder erft relevante instructies vanuit Project, Routing en Klantstandaard.
+- Een Subproject is altijd onderdeel van precies één bovenliggend Project.
+- Een Project kan niet bestaan zonder Opdracht, tenzij het expliciet als intern Project is gemarkeerd.
+- Meerwerk moet altijd herleidbaar zijn naar een Opdracht.
+- Meerwerk op Projectniveau moet ook herleidbaar blijven naar de bovenliggende Opdracht.
+- Een Werkorder mag geen commerciële scope wijzigen zonder Meerwerk.
+- Afwijking van een Klantstandaard vereist expliciete vastlegging.
+- Een Klantstandaard mag historische Opdrachten niet stilzwijgend wijzigen.
+- Nieuwe Klantstandaarden gelden alleen voor nieuwe Opdrachten of expliciet bijgewerkte lopende Opdrachten.
+- Een Project organiseert uitvoering, maar is niet de commerciële overeenkomst.
+- Een Opdracht bewaart de commerciële baseline.
+- Projecten mogen de commerciële baseline niet overschrijven.
+- Subprojecten mogen alleen bestaan binnen de context van een Project.
+- Werkorders zijn uitvoerbaar werk en geen contractuele eenheid.
+- Documentatie-eisen uit Klantstandaarden moeten zichtbaar zijn in Project en Levering.
+- Kwaliteitseisen uit Klantstandaarden moeten zichtbaar zijn in Werkorder en Kwaliteitscontrole.
+- Een Opdracht bevat één of meerdere Projecten zodra uitvoering operationeel bestuurd moet worden.
+- Een Project kan meerdere Werkorders bevatten.
+- Een Project kan meerdere Subprojecten bevatten.
+- Een Subproject is domeinlogisch een Project met een bovenliggende Project-relatie.
+- Meerwerk met operationele impact kan leiden tot extra Projecten, Subprojecten of Werkorders.

@@ -63,3 +63,12 @@ Denkbare uitbreidingen zijn diepere traceerbaarheid, revisiebeheer, voorspellend
 **Gerelateerde modules:** relatiebeheer, offerte, calculatie, orderbeheer, engineering, werkvoorbereiding, planning, inkoop, magazijn, productie, kwaliteit, logistiek, finance en service waar relevant.
 
 **Status:** Foundation.
+
+## Aanvulling: Klantstandaarden en Opdrachten
+
+- **Vastgesteld ontwerpbesluit:** een Klant kan meerdere Opdrachten hebben.
+- **Vastgesteld ontwerpbesluit:** een Klant kan meerdere Klantstandaarden hebben.
+- **Vastgesteld ontwerpbesluit:** actieve Klantstandaarden werken standaard door naar nieuwe Opdrachten en via die Opdrachten naar Projecten, Subprojecten, Werkorders, Kwaliteitscontrole, Levering en Documentatie.
+- **Vastgesteld ontwerpbesluit:** afwijkingen van Klantstandaarden moeten expliciet worden vastgelegd.
+- **Voorlopige aanname:** per Klant kunnen meerdere standaarden naast elkaar bestaan wanneer zij verschillende domeinen betreffen, zoals kwaliteit, documentatie of levering.
+- **Open vraag:** welke rol beheert en accordeert wijzigingen in Klantstandaarden?
