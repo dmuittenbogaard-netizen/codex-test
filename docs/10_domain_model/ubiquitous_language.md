@@ -5,7 +5,7 @@
 - Contactpersoon: mens die namens een klant, leverancier of organisatie communiceert.
 - Aanvraag: concrete klantvraag die beoordeeld en eventueel geoffreerd wordt.
 - Offerte: commerciële belofte over scope, prijs, levertijd en voorwaarden.
-- Opdracht: geaccepteerde verplichting om waarde te leveren.
+- Opdracht: formeel geaccepteerde klantverplichting om producten, diensten of projectresultaten te leveren onder afgesproken commerciële, technische, logistieke en financiële voorwaarden.
 - Project: bestuurlijke bundeling van werk rond een opdracht met complexiteit of fasering.
 - Artikel: herkenbaar maak-, koop- of voorraadobject met businessbetekenis.
 - Stuklijst: samenstelling van benodigde artikelen en hoeveelheden.
@@ -31,3 +31,8 @@
 - Vestiging: fysieke of organisatorische locatie van een organisatie.
 - Revisie: expliciete versie van inhoudelijke betekenis die historie niet overschrijft.
 - BOM: Engelse code-term voor Stuklijst; in Nederlandse documentatie gebruiken we Stuklijst.
+
+- Fase: positie van een Opdracht of ander object in de Value Stream.
+- Status: actuele toestand van een Opdracht of ander object, zoals actief, geblokkeerd, vertraagd of gearchiveerd.
+- Meerwerk: extra scope, kosten of tijd buiten de geaccepteerde baseline, altijd herleidbaar naar een Opdracht.
+- Acceptatiebesluit: aantoonbaar besluit waarmee Dimstar een klantverplichting accepteert en vrijgeeft als Opdracht.

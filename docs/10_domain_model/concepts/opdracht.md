@@ -2,23 +2,36 @@
 
 ## Definitie
 
-Opdracht is binnen Dimstar een kernbegrip in de bedrijfstaal van een maakbedrijf. Het concept bestaat om klantvraag, technische definitie, operationele uitvoering of bestuurlijke verantwoordelijkheid expliciet te maken voordat deze wordt vertaald naar systemen. Het beschrijft wat het bedrijf bedoelt, niet hoe een database dit opslaat.
+Een Opdracht is binnen Dimstar de formeel geaccepteerde klantverplichting om één of meerdere producten, diensten of projectresultaten te leveren onder afgesproken commerciële, technische, logistieke en financiële voorwaarden. De Opdracht vormt de brug tussen het commerciële proces en de operationele uitvoering.
+
+De Opdracht ontstaat niet door een losse klantvraag, maar door een aantoonbaar acceptatiebesluit. Dat besluit kan voortkomen uit een geaccepteerde offerte, klantorder, getekend contract, interne acceptatie of concrete afroep onder een raamovereenkomst.
 
 ## Business Value
 
-Opdracht vertegenwoordigt bestuurbaarheid, overdraagbaarheid en leervermogen in de keten. Het is noodzakelijk omdat rollen alleen betrouwbaar kunnen beslissen wanneer dezelfde term overal dezelfde betekenis heeft en wanneer afspraken, afhankelijkheden en afwijkingen zichtbaar blijven.
+Opdracht vertegenwoordigt bestuurbaarheid, overdraagbaarheid en traceerbaarheid in de keten. Zij bewaart de commerciële baseline van scope, prijs, levertijd en voorwaarden, en geeft Engineering, Werkvoorbereiding, Planning, Inkoop, Productie, Kwaliteit, Levering, Facturatie en Service één gedeelde context voor uitvoering en besluitvorming.
+
+## Domain Review
+
+De officiële Domain Review voor dit concept staat in `/docs/10_domain_model/domain_reviews/opdracht.md`. Die review is leidend voor definitie, lifecycle, fase/status-scheiding, hoofdrelaties, businessregels, aggregate root-analyse, ontwerpbesluiten en open ontwerpvragen rond Opdracht.
 
 ## Levenscyclus
 
-Het concept ontstaat wanneer de business een herkenbaar feit, besluit of object moet volgen. Het verandert door nieuwe informatie, vrijgave, revisie, uitvoering, blokkade of afsluiting. Het eindigt functioneel wanneer het geen actieve beslissing meer vraagt, maar blijft historisch beschikbaar voor traceerbaarheid en leren.
+Een Opdracht beweegt van commerciële acceptatie naar operationele uitvoering, financiële afhandeling, eventuele service en archivering. Operationele afronding, financiële afronding en service-afronding zijn verschillende momenten en mogen niet worden samengevoegd.
 
-**Statussen:** Ontvangen, Geaccepteerd, Vrijgegeven, In uitvoering, Geleverd, Gefactureerd, Afgesloten, Geannuleerd.
+**Fases:** Offerte geaccepteerd, Engineering, Werkvoorbereiding, Planning, Productie, Kwaliteit, Levering, Facturatie, Service, Afgesloten.
+
+**Statussen:** Concept, Actief, Wacht op klant, Wacht op leverancier, Geblokkeerd, Vertraagd, Gereed voor volgende stap, Afgerond, Gearchiveerd.
+
+Fase beschrijft waar de Opdracht zich in de Value Stream bevindt. Status beschrijft de toestand van de Opdracht. Deze twee mogen nooit dezelfde betekenis dragen.
 
 ## Eigenschappen
 
 - Identiteit en herkenbare businessnaam.
+- Precies één Klant.
+- Acceptatiebesluit en bron van acceptatie.
+- Commerciële baseline: scope, prijs, levertijd en voorwaarden.
 - Eigenaar of verantwoordelijke rol.
-- Doel, scope en actuele status.
+- Actuele fase en actuele status.
 - Relevante datum, prioriteit en besluitcontext.
 - Afhankelijkheden, risico's en blokkades.
 - Versie-, revisie- of wijzigingsinformatie waar de betekenis kan veranderen.
@@ -26,40 +39,54 @@ Het concept ontstaat wanneer de business een herkenbaar feit, besluit of object 
 
 ## Relaties
 
-Opdracht hangt functioneel samen met: Klant, Offerte, Project, Werkorder, Factuur. Deze relaties geven aan welke informatie moet worden overgedragen, welke besluiten afhankelijk zijn van elkaar en waar wijzigingen impact hebben in de waardestroom.
+Opdracht hangt functioneel samen met Klant, Contactpersoon, Offerte, Calculatie, Project, Werkorder, Planning, Inkooporder, Document, Revisie, Vrijgave, Afwijking, Meerwerk, Levering, Factuur, Service, Gebruiker, Organisatie en Vestiging.
+
+De Opdracht is het anker voor herleidbaarheid, maar is niet de eigenaar van alle operationele details. Bewerkingen, normtijden, voorraadmutaties, certificaten, machinebezetting en servicehandelingen horen primair bij de daarvoor bedoelde uitvoerings- of bewijsconcepten.
 
 ## Business Rules
 
-- Opdracht heeft altijd één duidelijke businessbetekenis binnen Dimstar.
-- Actieve beslissingen mogen alleen plaatsvinden op basis van de actuele, vrijgegeven betekenis van Opdracht.
-- Historische gegevens en revisies mogen nooit stilzwijgend worden overschreven.
-- Een wijziging in Opdracht moet impact op gerelateerde concepten expliciet maken.
-- Blokkades, afwijkingen en uitzonderingen moeten zichtbaar zijn voor de rollen die downstream afhankelijk zijn.
+- Een Opdracht moet altijd gekoppeld zijn aan precies één Klant.
+- Een Opdracht mag alleen ontstaan uit een aantoonbaar acceptatiebesluit.
+- Een Opdracht mag niet fysiek worden verwijderd.
+- Scope, prijs, levertijd en voorwaarden vormen samen de commerciële baseline.
+- Historische commerciële afspraken mogen niet stilzwijgend worden overschreven.
+- Wijzigingen na acceptatie moeten als wijziging, revisie, afwijking of meerwerk traceerbaar zijn.
+- Een Opdracht mag meerdere Werkorders, Facturen, Documenten, Leveringen en Servicecases hebben.
+- Meerwerk moet altijd herleidbaar zijn naar een Opdracht.
+- Afwijkingen moeten altijd herleidbaar zijn naar een Opdracht of uitvoeringsobject binnen de Opdracht.
+- Een Opdracht kan operationeel afgerond zijn terwijl service nog actief is.
+- Een Opdracht kan financieel afgerond zijn terwijl garantie of nazorg nog loopt.
+- Fase en status moeten gescheiden worden beheerd.
+- AI mag adviseren en signaleren, maar geen bedrijfskritische fase-, status-, vrijgave- of financiële wijziging zelfstandig uitvoeren.
+
+## Aggregate Root
+
+Voorlopige aanname: Opdracht is een centrale Aggregate Root voor de geaccepteerde klantverplichting. De Opdracht bewaakt identiteit, acceptatie, commerciële baseline, lifecycle, fase/status, sluiting en herleidbaarheid. Werkorders, Projecten, Facturen, Leveringen, Servicecases, Inkooporders, Planning, Productie, Voorraad en Kwaliteitscontroles blijven in beginsel eigen aggregates of uitvoeringsconcepten met een referentie naar de Opdracht.
 
 ## Gebruikers
 
-Relevante rollen zijn afhankelijk van de plek in de keten: Sales, Accountmanager, Calculator, Engineer, Werkvoorbereider, Planner, Inkoper, Magazijnmedewerker, Productieleider, Operator, Kwaliteitsmedewerker, Logistiek, Financiële administratie, Servicemonteur en Directeur.
+Relevante rollen zijn Sales, Accountmanager, Calculator, Engineer, Werkvoorbereider, Planner, Inkoper, Magazijnmedewerker, Productieleider, Operator, Kwaliteitsmedewerker, Logistiek, Financiële administratie, Servicemonteur en Directeur.
 
 ## UX
 
-Gebruikers zien Opdracht als een herkenbaar bedrijfsobject met status, eigenaar, context, relaties, risico's en acties. De UX moet niet beginnen bij formulieren, maar bij de vraag welke beslissing de gebruiker nu betrouwbaar moet kunnen nemen.
+Gebruikers moeten bij het openen van een Opdracht direct begrijpen wat de Opdracht is, voor welke Klant zij geldt, waar zij in de Value Stream staat, welke status of blokkade speelt, wie verantwoordelijk is, wat nu moet gebeuren, wat financieel belangrijk is, welke documenten actueel zijn, welke acties openstaan en wat recent is gewijzigd. Dit is een businessvereiste voor besluitvorming, geen schermontwerp.
 
 ## AI
 
-AI kan Opdracht ondersteunen door context samen te vatten, ontbrekende informatie te signaleren, impact van wijzigingen te verklaren, vergelijkbare situaties te vinden, risico's te prioriteren en conceptacties of communicatie voor te stellen. AI mag de businessbetekenis niet zelfstandig wijzigen zonder traceerbaar besluit.
+AI kan Opdracht ondersteunen door samen te vatten, ontbrekende informatie te signaleren, risico's te prioriteren, afwijkingen te verklaren, voortgang te voorspellen, meerwerk te herkennen, documenten te analyseren, statusrapportages te genereren en klantcommunicatie voor te bereiden. AI mag de businessbetekenis van een Opdracht niet zelfstandig wijzigen zonder traceerbaar besluit.
 
 ## Toekomst
 
-Denkbare uitbreidingen zijn diepere traceerbaarheid, revisiebeheer, voorspellende signalering, integratie met externe systemen, digitale tweelingen en procesoptimalisatie op basis van historische patronen.
+Belangrijke open vragen zijn de precieze verhouding tussen Project en Opdracht, de behandeling van raamorders en afroepen, de definitieve financiële sluitingscriteria, de omgang met doorlopende servicecontracten en de fasen en statussen die in MVP nodig zijn.
 
 ## Design Authority Reference
 
-**Gerelateerde documenten:** `/docs/00_governance/north_star.md`, `/docs/00_governance/design_principles.md`, `/docs/00_governance/decision_log.md`, `/docs/01_foundation/philosophy.md`, `/docs/01_foundation/product_vision.md`, `/docs/01_foundation/value_stream.md`, `/docs/02_business_architecture/business_processes.md`, `/docs/02_business_architecture/roles.md`, `/docs/02_business_architecture/personas.md`, `/docs/02_business_architecture/company_day.md`.
+**Gerelateerde documenten:** `/docs/10_domain_model/domain_reviews/opdracht.md`, `/docs/10_domain_model/relationships.md`, `/docs/10_domain_model/business_rules.md`, `/docs/10_domain_model/lifecycle.md`, `/docs/10_domain_model/ubiquitous_language.md`, `/docs/02_business_architecture/business_processes.md`, `/docs/02_business_architecture/roles.md`, `/docs/02_business_architecture/personas.md`, `/docs/02_business_architecture/company_day.md`.
 
-**Gerelateerde processen:** zie de processtappen waarin Opdracht ontstaat, verandert of wordt gebruikt.
+**Gerelateerde processen:** Lead, aanvraagbeoordeling, calculatie, offerte, orderacceptatie, engineering, werkvoorbereiding, planning, inkoop, productie, kwaliteit, levering, facturatie en service.
 
-**Gerelateerde Value Stream stappen:** Lead, Offer, Order, Engineer, Prepare, Plan, Source, Make, Check, Deliver, Invoice en Service waar relevant.
+**Gerelateerde Value Stream stappen:** Lead, Offer, Order, Engineer, Prepare, Plan, Source, Make, Check, Deliver, Invoice en Service.
 
-**Gerelateerde modules:** relatiebeheer, offerte, calculatie, orderbeheer, engineering, werkvoorbereiding, planning, inkoop, magazijn, productie, kwaliteit, logistiek, finance en service waar relevant.
+**Gerelateerde modules:** relatiebeheer, offerte, calculatie, orderbeheer, engineering, werkvoorbereiding, planning, inkoop, magazijn, productie, kwaliteit, logistiek, finance en service.
 
-**Status:** Foundation.
+**Status:** Foundation met Domain Review in draft.

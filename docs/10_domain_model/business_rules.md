@@ -9,10 +9,15 @@
 
 ## Commercieel
 
-- Een opdracht moet altijd gekoppeld zijn aan één klant.
+- Een opdracht moet altijd gekoppeld zijn aan precies één klant.
 - Een offerte kan meerdere revisies hebben.
 - Een opdracht ontstaat alleen uit een expliciet geaccepteerde offerte of gelijkwaardig acceptatiebesluit.
+- Een opdracht mag niet fysiek worden verwijderd; zij blijft historisch beschikbaar voor traceerbaarheid.
 - Scope, prijs, levertijd en voorwaarden vormen samen de commerciële baseline.
+- Historische commerciële afspraken van een opdracht mogen niet stilzwijgend worden overschreven.
+- Fase en status van een opdracht hebben verschillende betekenissen en mogen niet worden vermengd.
+- Meerwerk moet altijd herleidbaar zijn naar een opdracht.
+- Afwijkingen moeten altijd herleidbaar zijn naar een opdracht of uitvoeringsobject binnen de opdracht.
 
 ## Technisch en operationeel
 
@@ -33,4 +38,5 @@
 
 - Facturatie moet gebaseerd zijn op orderafspraken, levering, mijlpalen of aantoonbaar meerwerk.
 - Service-informatie moet terugstromen naar Sales, Calculatie, Engineering, Werkvoorbereiding en Kwaliteit.
+- Een opdracht kan operationeel en financieel afgerond zijn terwijl service, garantie of nazorg nog actief is.
 - AI mag signaleren, samenvatten en voorstellen, maar bedrijfsregels niet stilzwijgend wijzigen.
