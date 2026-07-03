@@ -9,8 +9,11 @@ erDiagram
     KLANT ||--o{ AANVRAAG : stelt
     AANVRAAG ||--o{ OFFERTE : wordt_beantwoord_met
     OFFERTE ||--o{ OPDRACHT : wordt_geaccepteerd_als
+    KLANT ||--o{ OPDRACHT : plaatst
     OPDRACHT ||--o{ PROJECT : kan_worden_bestuurd_als
     OPDRACHT ||--o{ WERKORDER : vraagt
+    OPDRACHT ||--o{ FACTUUR : wordt_gefactureerd_met
+    OPDRACHT ||--o{ SERVICE : blijft_herleidbaar_voor
     PROJECT ||--o{ WERKORDER : bundelt
     ARTIKEL ||--o{ STUKLIJST : heeft
     ARTIKEL ||--o{ ROUTING : heeft
@@ -38,4 +41,9 @@ erDiagram
 
 ## Kernketen
 
-Klantvraag beweegt van Lead naar Aanvraag, Offerte en Opdracht. De Opdracht wordt technisch en operationeel vertaald naar Project, Artikel, Stuklijst, Routing en Werkorder. Werkorders worden gepland tegen Capaciteit, Machine en Resource, gevoed door Voorraad en Inkooporder, uitgevoerd als Productie, getoetst door Kwaliteitscontrole, geleverd via Magazijn en Levering, financieel afgesloten met Factuur en verbeterd via Service.
+Klantvraag beweegt van Lead naar Aanvraag, Offerte en Opdracht. De Opdracht ontstaat alleen na een aantoonbaar acceptatiebesluit en vormt daarna het centrale anker voor de geaccepteerde klantverplichting. De Opdracht wordt technisch en operationeel vertaald naar Project, Artikel, Stuklijst, Routing en Werkorder. Werkorders worden gepland tegen Capaciteit, Machine en Resource, gevoed door Voorraad en Inkooporder, uitgevoerd als Productie, getoetst door Kwaliteitscontrole, geleverd via Magazijn en Levering, financieel afgesloten met Factuur en verbeterd via Service.
+
+
+## Verduidelijking Opdracht
+
+Opdracht is het anker voor herleidbaarheid tussen commerciële baseline en operationele uitvoering, maar niet de eigenaar van alle operationele feiten. Werkorders, Planning, Inkooporders, Productie, Kwaliteitscontroles, Leveringen, Facturen en Servicecases behouden hun eigen businessbetekenis en lifecycle. Relaties met Opdracht geven context, verantwoordelijkheid en herleidbaarheid. Details zoals bewerkingen, normtijden, voorraadmutaties en certificaten lopen via de daarvoor bedoelde tussenconcepten.

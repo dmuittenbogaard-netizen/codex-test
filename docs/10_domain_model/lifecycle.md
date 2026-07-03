@@ -8,9 +8,15 @@ Nieuw → Gekwalificeerd → Aanvraag → Offerte → Geaccepteerd → Opdracht 
 
 Concept → Intern beoordeeld → Verstuurd → Gereviseerd → Geaccepteerd of Afgewezen → Historisch.
 
-## Opdracht en project
+## Opdracht
 
-Ontvangen → Geaccepteerd → Vrijgegeven → In uitvoering → Geleverd → Gefactureerd → Afgesloten.
+Concept → In beoordeling → Geaccepteerd → Actief → In engineering → In werkvoorbereiding → Gepland → In productie → In kwaliteitscontrole → Gereed voor levering → Geleverd → Financieel afgerond → Service actief → Afgesloten → Gearchiveerd.
+
+Operationeel afgerond, financieel afgerond, service-actief, volledig gesloten en gearchiveerd zijn verschillende betekenissen. Een Opdracht kan operationeel afgerond zijn terwijl facturatie, betaling, garantie of service nog aandacht vraagt. Fase beschrijft de positie in de Value Stream; status beschrijft de toestand zoals actief, geblokkeerd, vertraagd of wacht op klant.
+
+## Project
+
+Conceptueel → Actief → Gewijzigd → Geblokkeerd indien risico bestaat → Historisch.
 
 ## Engineering en werkvoorbereiding
 
