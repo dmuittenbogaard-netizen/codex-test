@@ -63,3 +63,13 @@ Denkbare uitbreidingen zijn diepere traceerbaarheid, revisiebeheer, voorspellend
 **Gerelateerde modules:** relatiebeheer, offerte, calculatie, orderbeheer, engineering, werkvoorbereiding, planning, inkoop, magazijn, productie, kwaliteit, logistiek, finance en service waar relevant.
 
 **Status:** Foundation.
+
+## Aanvulling: Werkorder onder Project of Subproject
+
+- **Vastgesteld ontwerpbesluit:** een Werkorder is een uitvoeringsobject en geen commerciële afspraak.
+- **Vastgesteld ontwerpbesluit:** Werkorders hangen operationeel onder Project of Subproject.
+- **Vastgesteld ontwerpbesluit:** een Werkorder erft relevante instructies vanuit Project, Routing en Klantstandaard.
+- **Vastgesteld ontwerpbesluit:** een Werkorder mag geen commerciële scope wijzigen zonder Meerwerk of expliciet besluit.
+- **Vastgesteld ontwerpbesluit:** kwaliteitseisen uit Klantstandaarden moeten zichtbaar zijn in Werkorder en Kwaliteitscontrole.
+- **Voorlopige aanname:** Werkorders blijven via Project/Subproject herleidbaar naar de Opdracht.
+- **Open vraag:** welke werkvloerinformatie moet minimaal zichtbaar zijn om een Klantstandaard correct uit te voeren?

@@ -36,3 +36,7 @@
 - Status: actuele toestand van een Opdracht of ander object, zoals actief, geblokkeerd, vertraagd of gearchiveerd.
 - Meerwerk: extra scope, kosten of tijd buiten de geaccepteerde baseline, altijd herleidbaar naar een Opdracht.
 - Acceptatiebesluit: aantoonbaar besluit waarmee Dimstar een klantverplichting accepteert en vrijgeeft als Opdracht.
+- Klantstandaard: klantgebonden eisen, voorkeuren, afspraken of normen die als randvoorwaarde gelden voor Opdrachten, Projecten, Werkorders, Kwaliteit, Levering en Documentatie.
+- Subproject: bedrijfstaal voor een Project met een bovenliggend Project; geen apart domeinconcept.
+- Commerciële baseline: geaccepteerde scope, prijs, levertijd en voorwaarden van een Opdracht.
+- Operationele uitvoeringseenheid: Project of Subproject waarmee uitvoering binnen een Opdracht bestuurbaar wordt gemaakt.

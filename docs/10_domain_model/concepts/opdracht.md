@@ -90,3 +90,16 @@ Belangrijke open vragen zijn de precieze verhouding tussen Project en Opdracht, 
 **Gerelateerde modules:** relatiebeheer, offerte, calculatie, orderbeheer, engineering, werkvoorbereiding, planning, inkoop, magazijn, productie, kwaliteit, logistiek, finance en service.
 
 **Status:** Foundation met Domain Review in draft.
+
+## Aanvulling: Opdracht, Project en Klantstandaard
+
+- **Vastgesteld ontwerpbesluit:** de Opdracht is het commerciële en contractuele anker.
+- **Vastgesteld ontwerpbesluit:** een Opdracht hoort altijd bij precies één Klant.
+- **Vastgesteld ontwerpbesluit:** een Opdracht bevat één of meerdere Projecten zodra operationele uitvoering moet worden bestuurd.
+- **Vastgesteld ontwerpbesluit:** een Opdracht erft standaard de actieve Klantstandaarden van de Klant.
+- **Vastgesteld ontwerpbesluit:** Projecten mogen de commerciële baseline van de Opdracht niet overschrijven.
+- **Vastgesteld ontwerpbesluit:** Meerwerk kan onder een Opdracht of onder een Project ontstaan, maar blijft altijd herleidbaar naar de Opdracht.
+- **Voorlopige aanname:** eenvoudige Opdrachten kunnen met één operationeel Project worden uitgevoerd.
+- **Open vraag:** welke minimale acceptatie is vereist voordat Meerwerk aan de commerciële baseline wordt toegevoegd?
+
+Zie ook `/docs/10_domain_model/domain_reviews/project_vs_opdracht.md`.

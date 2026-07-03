@@ -63,3 +63,15 @@ Denkbare uitbreidingen zijn diepere traceerbaarheid, revisiebeheer, voorspellend
 **Gerelateerde modules:** relatiebeheer, offerte, calculatie, orderbeheer, engineering, werkvoorbereiding, planning, inkoop, magazijn, productie, kwaliteit, logistiek, finance en service waar relevant.
 
 **Status:** Foundation.
+
+## Aanvulling: Project als uitvoeringseenheid
+
+- **Vastgesteld ontwerpbesluit:** Project is de operationele uitvoeringseenheid binnen een Opdracht.
+- **Vastgesteld ontwerpbesluit:** een Project kan niet bestaan zonder Opdracht, tenzij het expliciet als intern Project is gemarkeerd.
+- **Vastgesteld ontwerpbesluit:** een Project kan meerdere Werkorders bevatten.
+- **Vastgesteld ontwerpbesluit:** een Project kan meerdere Subprojecten bevatten.
+- **Vastgesteld ontwerpbesluit:** Subproject is geen apart domeinconcept, maar een Project met een bovenliggende Project-relatie.
+- **Vastgesteld ontwerpbesluit:** een Project erft relevante randvoorwaarden van Opdracht en Klantstandaard.
+- **Vastgesteld ontwerpbesluit:** Meerwerk op Projectniveau moet herleidbaar blijven naar de bovenliggende Opdracht.
+- **Voorlopige aanname:** het Project bewaakt operationele voortgang, risico's en coördinatie, niet de commerciële overeenkomst zelf.
+- **Open vraag:** wanneer is een Subproject verplicht en wanneer is een gewone Werkorderstructuur voldoende?

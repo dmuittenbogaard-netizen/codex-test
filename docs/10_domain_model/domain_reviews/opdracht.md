@@ -12,7 +12,7 @@ version: 0.1
 
 De Opdracht is het centrale scharnierpunt waar Dimstar van commerciële intentie naar operationele verplichting beweegt. Vóór de Opdracht draait de keten vooral om kwalificeren, beloven en besluiten: Lead, Aanvraag, Offerte en Calculatie helpen bepalen of Dimstar een klantvraag wil en kan aannemen. Na de Opdracht draait de keten vooral om realiseren, bewijzen en afronden: Project, Engineering, Werkvoorbereiding, Werkorder, Planning, Inkoop, Productie, Kwaliteit, Levering, Facturatie en Service voeren de geaccepteerde verplichting uit en maken de resultaten aantoonbaar.
 
-**Vastgesteld ontwerpbesluit:** de Opdracht is binnen Dimstar het centrale operationele anker voor de geaccepteerde klantverplichting. Zij bewaart de commerciële baseline die uit Lead, Aanvraag, Offerte en Calculatie voortkomt, en geeft downstream rollen één gedeelde context voor technische, logistieke, financiële en servicegerelateerde beslissingen.
+**Vastgesteld ontwerpbesluit:** de Opdracht is binnen Dimstar het commerciële en contractuele anker voor de geaccepteerde klantverplichting. Zij bewaart de commerciële baseline die uit Lead, Aanvraag, Offerte en Calculatie voortkomt, en geeft downstream rollen één gedeelde context voor technische, logistieke, financiële en servicegerelateerde beslissingen.
 
 Zonder Opdracht ontstaat er een gat tussen wat commercieel is toegezegd en wat operationeel wordt uitgevoerd. Engineering moet weten welke klantafspraak leidend is. Werkvoorbereiding moet weten welke scope maakbaar moet worden gemaakt. Planning moet weten welke leverdatum en prioriteit gelden. Inkoop moet weten welke behoefte ordergebonden is. Productie moet weten welk werk bij welke klantverplichting hoort. Kwaliteit moet weten tegen welke eisen wordt vrijgegeven. Levering en Facturatie moeten weten wanneer overdracht en betaling terecht zijn. Service moet weten welke historie, garantie of verplichting nog actief is.
 
@@ -206,7 +206,7 @@ AI kan de Opdracht ondersteunen door een compacte samenvatting te maken, ontbrek
 
 ## 13. Ontwerpbesluiten
 
-- **Vastgesteld ontwerpbesluit:** Opdracht is het centrale operationele anker van Dimstar.
+- **Vastgesteld ontwerpbesluit:** Opdracht is het commerciële en contractuele anker van Dimstar; Project is de operationele uitvoeringseenheid.
 - **Vastgesteld ontwerpbesluit:** een Opdracht ontstaat alleen na aantoonbaar acceptatiebesluit.
 - **Vastgesteld ontwerpbesluit:** fase en status worden gescheiden.
 - **Vastgesteld ontwerpbesluit:** een Opdracht wordt nooit fysiek verwijderd.
@@ -215,7 +215,7 @@ AI kan de Opdracht ondersteunen door een compacte samenvatting te maken, ontbrek
 - **Vastgesteld ontwerpbesluit:** Meerwerk is altijd herleidbaar naar een Opdracht.
 - **Vastgesteld ontwerpbesluit:** Service kan blijven bestaan nadat de Opdracht operationeel en financieel is afgerond.
 - **Voorlopige aanname:** Opdracht is een centrale Aggregate Root voor de klantverplichting.
-- **Voorlopige aanname:** Project blijft voorlopig een bestuurlijke bundeling totdat de verhouding Project-Opdracht definitief is uitgewerkt.
+- **Voorlopige aanname:** Project is de operationele uitvoeringseenheid binnen een Opdracht; Subproject is een Project met een bovenliggende Project-relatie.
 
 ## 14. Open ontwerpvragen
 
@@ -267,3 +267,15 @@ Zie `/docs/10_domain_model/business_rules.md`, met name de regels over expliciet
 ### Status
 
 Draft.
+
+## Aanvulling na Domain Review Project versus Opdracht
+
+- **Vastgesteld ontwerpbesluit:** Opdracht en Project zijn aparte domeinconcepten.
+- **Vastgesteld ontwerpbesluit:** Opdracht is het commerciële en contractuele anker.
+- **Vastgesteld ontwerpbesluit:** Project is de operationele uitvoeringseenheid.
+- **Vastgesteld ontwerpbesluit:** een Opdracht kan meerdere Projecten bevatten.
+- **Vastgesteld ontwerpbesluit:** een Project kan meerdere Subprojecten bevatten; Subproject is een Project met parent-relatie.
+- **Vastgesteld ontwerpbesluit:** Meerwerk kan onder Opdracht of Project worden geregistreerd, maar blijft altijd herleidbaar naar Opdracht.
+- **Vastgesteld ontwerpbesluit:** Klantstandaarden werken door naar onderliggende uitvoering.
+
+Zie `/docs/10_domain_model/domain_reviews/project_vs_opdracht.md` voor het leidende besluit over deze verhouding.
