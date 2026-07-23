@@ -68,3 +68,11 @@ Afwijkingen van Klantstandaarden moeten expliciet worden vastgelegd. Nieuwe of g
 **Voorlopige aanname:** interne Projecten zonder Opdracht zijn toegestaan wanneer zij expliciet als intern Project zijn gemarkeerd.
 
 **Open vraag:** wanneer moet een operationele opsplitsing als Subproject worden vastgelegd in plaats van als werkordergroep binnen één Project?
+
+## Projectrelaties
+
+**Vastgesteld ontwerpbesluit:** Project is de operationele uitvoeringseenheid onder Opdracht. Iedere niet-interne Projectrelatie verwijst naar precies één Opdracht als commerciële bron. Werkorders hangen operationeel onder Project of Subproject; een Subproject is een Project met een bovenliggend Project.
+
+Belangrijke Projectrelaties zijn Opdracht, bovenliggend Project, Subproject, Werkorder, Planning, Capaciteit, Document, Revisie, Vrijgave, Afwijking, Meerwerk, Kwaliteitscontrole, Levering, Gebruiker, Klantstandaard, Organisatie en Vestiging. Deze relaties betekenen niet overal eigendom. Opdracht blijft commerciële context; Planning, Capaciteit, Document, Revisie, Vrijgave, Afwijking, Meerwerk, Kwaliteitscontrole en Levering kunnen eigen lifecycle en verantwoordelijkheid houden.
+
+**Voorlopige aanname:** Werkordergroep is voorlopig een ordening binnen Project of Subproject en geen zelfstandig domeinconcept.

@@ -40,3 +40,15 @@
 - Subproject: bedrijfstaal voor een Project met een bovenliggend Project; geen apart domeinconcept.
 - Commerciële baseline: geaccepteerde scope, prijs, levertijd en voorwaarden van een Opdracht.
 - Operationele uitvoeringseenheid: Project of Subproject waarmee uitvoering binnen een Opdracht bestuurbaar wordt gemaakt.
+
+## Projectterminologie
+
+**Project:** operationele uitvoeringseenheid binnen een Opdracht waarmee een afgebakend deel van de klantverplichting wordt voorbereid, gepland, uitgevoerd, bewaakt en opgeleverd.
+
+**Subproject:** bedrijfstaal voor een Project met een bovenliggend Project. Subproject is geen apart domeinconcept.
+
+**Werkordergroep:** voorlopig ordeningsconcept voor logisch gegroepeerde Werkorders binnen een Project of Subproject. Een Werkordergroep heeft geen eigen volledige projectverantwoordelijkheid zolang product/domain ownership dit niet formaliseert.
+
+**Projectfase:** positie van het Project in de operationele uitvoering.
+
+**Projectstatus:** toestand, blokkade of bestuurlijke conditie van het Project.
