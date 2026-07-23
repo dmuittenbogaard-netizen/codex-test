@@ -19,3 +19,23 @@
 
 **Open vraag:** welke governance bepaalt wanneer een lopende Opdracht actief wordt bijgewerkt met nieuwe of gewijzigde Klantstandaarden?
 
+
+## Project als operationele uitvoeringseenheid
+
+**Status:** Vastgesteld ontwerpbesluit.
+
+**Besluit:** Dimstar definieert Project als de operationele uitvoeringseenheid binnen een Opdracht. Een Opdracht krijgt minimaal één Project. Een Project kan Subprojecten bevatten. Werkorders hangen onder Project of Subproject. Project bewaakt uitvoering, voortgang, planning, documenten, afwijkingen en operationele verantwoordelijkheid, maar wijzigt de commerciële baseline van de Opdracht niet.
+
+**Motivatie:** Deze scheiding voorkomt dat Opdracht te zwaar wordt en maakt het mogelijk om uitvoering, planning en werkorders operationeel te organiseren zonder commerciële afspraken te overschrijven.
+
+**Impact:**
+
+- Project wordt een eigen domeinconcept met operationele verantwoordelijkheid.
+- Project wordt waarschijnlijk een operationele Aggregate Root.
+- Werkorders worden onder Project/Subproject geplaatst.
+- Projecthiërarchie blijft voor MVP beperkt.
+- UX, planning, documenten en voortgang worden rond Project georganiseerd.
+
+**Voorlopige aanname:** Project is waarschijnlijk een operationele Aggregate Root onder Opdracht; Werkordergroep blijft voorlopig een ordeningsconcept.
+
+**Open vraag:** product/domain ownership moet bepalen wanneer Subproject verplicht is, welke rollen Projecten mogen afsluiten of heropenen en welke project-KPI's MVP zijn.

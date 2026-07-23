@@ -69,3 +69,19 @@
 - Een Project kan meerdere Subprojecten bevatten.
 - Een Subproject is domeinlogisch een Project met een bovenliggende Project-relatie.
 - Meerwerk met operationele impact kan leiden tot extra Projecten, Subprojecten of Werkorders.
+
+## Project als operationele uitvoeringseenheid
+
+- **Vastgesteld ontwerpbesluit:** Een Project hoort altijd bij precies één Opdracht, tenzij het expliciet als intern Project is gemarkeerd.
+- **Vastgesteld ontwerpbesluit:** Een Opdracht heeft minimaal één Project voor operationele uitvoering.
+- **Vastgesteld ontwerpbesluit:** Een Project kan meerdere Werkorders en meerdere Subprojecten bevatten.
+- **Vastgesteld ontwerpbesluit:** Een Subproject is een Project met precies één bovenliggend Project.
+- **Vastgesteld ontwerpbesluit:** Voor MVP ondersteunt Dimstar één hoofdprojectniveau en optioneel één subprojectniveau.
+- **Vastgesteld ontwerpbesluit:** Een Project mag de commerciële baseline van de Opdracht niet wijzigen.
+- **Vastgesteld ontwerpbesluit:** Een Project erft relevante Klantstandaarden via Opdracht en mag deze niet stilzwijgend overschrijven.
+- **Vastgesteld ontwerpbesluit:** Afwijkingen en Meerwerk op Projectniveau moeten herleidbaar zijn naar Project en Opdracht.
+- **Vastgesteld ontwerpbesluit:** Werkorders mogen de Projectscope niet wijzigen zonder Meerwerk, afwijking of expliciet besluit.
+- **Vastgesteld ontwerpbesluit:** Projectvoortgang wordt afgeleid uit onderliggende Werkorders, vrijgaven, afwijkingen, kwaliteitscontroles en leveringen.
+- **Vastgesteld ontwerpbesluit:** Projecten mogen niet fysiek worden verwijderd zodra er uitvoering, documenten, afwijkingen of vrijgaven aan gekoppeld zijn.
+- **Voorlopige aanname:** Project is waarschijnlijk een operationele Aggregate Root onder Opdracht.
+- **Open vraag:** product/domain ownership bepaalt wanneer Subproject verplicht is en of Werkordergroep een formeel domeinconcept wordt.

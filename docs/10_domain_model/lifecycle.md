@@ -47,3 +47,11 @@ Nieuwe of gewijzigde Klantstandaarden gelden voor nieuwe Opdrachten of expliciet
 ## Projecthiërarchie en Meerwerk
 
 Opdracht blijft het commerciële anker gedurende de volledige lifecycle. Projecten en Subprojecten organiseren uitvoering binnen die context. Werkorders volgen de operationele lifecycle onder Project of Subproject. Meerwerk kan tijdens beoordeling, voorbereiding, uitvoering, kwaliteit of levering ontstaan en moet vóór commerciële of operationele doorwerking herleidbaar en beslist zijn.
+
+## Project lifecycle
+
+**Vastgesteld ontwerpbesluit:** Projectfase en Projectstatus blijven gescheiden. De fase beschrijft de operationele positie; de status beschrijft de toestand, blokkade of bestuurlijke conditie.
+
+De Project lifecycle voor MVP is: Concept → Aangemaakt vanuit Opdracht → In voorbereiding → In engineering → In werkvoorbereiding → Gepland → In uitvoering → In kwaliteitscontrole → Gereed voor levering → Opgeleverd → Afgesloten → Gearchiveerd. Terugstappen zijn toegestaan wanneer controle, herwerk of ontbrekende informatie dat vereist, maar moeten traceerbaar blijven.
+
+**Open vraag:** welke rollen een Project mogen afsluiten of heropenen wordt nog door product/domain ownership vastgesteld.
